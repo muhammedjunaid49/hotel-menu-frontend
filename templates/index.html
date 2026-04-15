@@ -1,0 +1,448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodie Premium</title>
+
+<style>
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f1216;
+color:#fff;
+}
+
+
+
+header{
+background:#111;
+padding:15px 20px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.nav{
+max-width:1200px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.nav h2{
+color:#d4af37;
+}
+
+.nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+.nav a{
+color:#ddd;
+text-decoration:none;
+font-size:15px;
+}
+
+.nav a:hover{
+color:#d4af37;
+}
+
+
+.hero{
+position:relative;
+text-align:center;
+}
+
+.hero img{
+width:100%;
+height:420px;
+object-fit:cover;
+}
+
+.hero h1{
+position:absolute;
+color: #d4af37;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:45px;
+}
+
+
+.section-title{
+text-align:center;
+margin:60px 0 30px;
+color:#d4af37;
+font-size:30px;
+}
+
+
+.card-section{
+max-width:1200px;
+margin:auto;
+padding:0 20px;
+}
+
+.card-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#1a1d22;
+border-radius:12px;
+overflow:hidden;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card-body{
+padding:15px;
+}
+
+.card-price{
+color:#d4af37;
+}
+
+
+.menu-container{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+padding:0 20px;
+}
+
+.menu-item{
+display:flex;
+gap:15px;
+align-items:flex-start;
+margin-bottom:25px;
+}
+
+.menu-item img{
+width:80px;
+height:80px;
+border-radius:10px;
+object-fit:cover;
+}
+
+.menu-content{
+flex:1;
+}
+
+.menu-header{
+display:grid;
+grid-template-columns:1fr 80px;
+align-items:center;
+margin-bottom:4px;
+}
+
+.price{
+color:#d4af37;
+font-weight:bold;
+text-align:right;
+}
+.desc{
+color:#aaa;
+font-size:14px;
+}
+
+section{
+scroll-margin-top:80px;
+}
+
+.contact{
+max-width:600px;
+margin:auto;
+padding:20px;
+}
+
+.contact form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.contact input,
+.contact textarea{
+padding:12px;
+border:none;
+border-radius:6px;
+background:#1a1d22;
+color:#fff;
+}
+
+.contact button{
+padding:12px;
+border:none;
+background:#d4af37;
+color:#000;
+font-weight:bold;
+cursor:pointer;
+border-radius:6px;
+}
+
+
+.site-footer{
+background:#000;
+color:#888;
+text-align:center;
+padding:18px;
+margin-top:60px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+
+<header>
+<div class="nav">
+<h2>🍽️ Foodie</h2>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#special">Special</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+</header>
+
+
+<section id="home" class="hero">
+
+<img src="{% static 'img/food.jpg'%}">
+
+<h1>Luxury Dining Experience</h1>
+
+</section>
+
+
+<section id="special">
+
+<h2 class="section-title">Special Dishes</h2>
+<div class="card-section">
+
+<div class="card-grid">
+
+<div class="card">
+<img src="{% static 'img/chspizza.avif' %}">
+<div class="card-body">
+<h4>Cheese Pizza</h4>
+<div class="card-price">₹499</div>
+</div>
+</div>
+
+<div class="card">
+<img src="{% static 'img/ckn-burger.jpg' %}">
+<div class="card-body">
+<h4>Chicken Burger</h4>
+<div class="card-price">₹199</div>
+</div>
+</div>
+
+<div class="card">
+<img src="{% static 'img/ckn-biriyani.avif' %}">
+<div class="card-body">
+<h4>Chicken Biryani</h4>
+<div class="card-price">₹149</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="menu">
+
+<h2 class="section-title">Signature Menu</h2>
+<div class="menu-container">
+
+<div>
+
+<div class="menu-item">
+<img src="{% static 'img/chicken.png' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Chicken Shawaya</strong>
+<span class="price">₹160</span>
+</div>
+<div class="desc">Premium Chicken Shawaya</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/noodles.png' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Noodles</strong>
+<span class="price">₹199</span>
+</div>
+<div class="desc">Chicken noodles</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/ckn-burger.jpg' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Chicken Burger</strong>
+<span class="price">₹199</span>
+</div>
+<div class="desc">Chicken Burger</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/chspizza.avif' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Cheese Pizza</strong>
+<span class="price">₹699</span>
+</div>
+<div class="desc">Cheese Pizza</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/ckn-biriyani.avif' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Chicken Biriyani</strong>
+<span class="price">₹199</span>
+</div>
+<div class="desc">Chicken   Biriyani</div>
+</div>
+</div>
+
+
+</div>
+
+
+<div>
+
+
+
+<div class="menu-item">
+<img src="{% static 'img/beef.jpg' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Beef Steak</strong>
+<span class="price">₹400</span>
+</div>
+<div class="desc">Premium grilled beef</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/greek-salad.jpg' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Greek Salad</strong>
+<span class="price">₹199</span>
+</div>
+<div class="desc">Fresh vegetable salad</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/alfarm.jpg' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Chicken al-farm</strong>
+<span class="price">₹199</span>
+</div>
+<div class="desc">Premium  Chicken Al-farm</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/pizza.png' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Chicken Pizza</strong>
+<span class="price">₹699</span>
+</div>
+<div class="desc">Chicken Pizza with vegitables</div>
+</div>
+</div>
+
+<div class="menu-item">
+<img src="{% static 'img/noodles.png' %}">
+<div class="menu-content">
+<div class="menu-header">
+<strong>Noodles</strong>
+<span class="price">₹199</span>
+</div>
+<div class="desc">Chinese Noodles</div>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section id="contact">
+
+<h2 class="section-title">Contact Us</h2>
+
+<div class="contact">
+
+<form>
+
+<input type="text" placeholder="Your Name" required>
+
+<input type="email" placeholder="Your Email" required>
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+</section>
+
+
+<footer class="site-footer">
+
+© 2026 Foodie Premium Restaurant
+
+</footer>
+
+</body>
+</html>
